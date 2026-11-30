@@ -1,5 +1,18 @@
 const o=document.getElementById("o"),other=document.getElementById("other");
 const showother=()=>o.disabled=!other.checked;
+const f=document.getElementById("f");
+const l=document.getElementById("l");
+const b =document.getElementById("b");
+const e_=document.getElementById("e_");
+const e =document.getElementById("e");
+const p_=document.getElementById("p_");
+const pf=document.getElementById("pf");
+const pl=document.getElementById("pl");
+const pe=document.getElementById("pe");
+const p =document.getElementById("p");
+const of=document.getElementById("of");
+const ol=document.getElementById("ol");
+const oe=document.getElementById("oe");
 const h=window.location.hash;
 if(h&&h.length>1){
 	if(h.startsWith("#?")){
@@ -14,32 +27,15 @@ if(h&&h.length>1){
 	const norm = s => (s ? s.trim().toLowerCase() : "");
 	if(bF!== null||bL!==null||bE!==null){
 		if((bF||bL)&&norm(bF)===norm(cF)&&norm(bL)===norm(cL)){
-			if(bF){
-				const f=document.getElementById("f");
-				if(f){f.value=bF;}}
-			if(bL){
-				const l=document.getElementById("l");
-				if(l){l.value=bL;}}
-			if(bE){
-				const e=document.getElementById("e");
-				if(e){e.value=bE;}}}
+			if(bF&&f){f.value=bF;}
+			if(bL&&l){l.value=bL;}
+			if(bE&&e){e.value=bE;}}
 		else{
-			if(cF){
-				const f=document.getElementById("f");
-				if(f){f.value=cF;}}
-			if(cL){
-				const l=document.getElementById("l");
-				if(l){l.value=cL;}}
-			if(bF){
-				const pf=document.getElementById("pf");
-				if(pf){pf.value=bF;}}
-			if(bL){
-				const pl=document.getElementById("pl");
-				if(pl){pl.value=bL;}}
-			if(bE){
-				const pe=document.getElementById("pe");
-				if(pe){pe.value = bE;}}}
-	}
+			if(cF&&f){f.value=cF;}
+			if(cL&&l){l.value=cL;}
+			if(bF&&pf){pf.value=bF;}
+			if(bL&&pl){pl.value=bL;}
+			if(bE&&pe){pe.value = bE;}}}
 	const pMap={
 		"f":"f",
 		"l":"l",
@@ -58,8 +54,7 @@ if(h&&h.length>1){
 		"of":"of",
 		"ol":"ol",
 		"on":"on",
-		"oe":"oe"	
-	};
+		"oe":"oe"};
 	Object.keys(pMap).forEach(key=>{
 		let value=hP.get(key);
 		const elementId = pMap[key];
@@ -77,14 +72,11 @@ if(h&&h.length>1){
 					if(parts.length===3&&parts[0].length<=2){
 						const[m,d,y]=parts;
 						value=`${y}-${m.padStart(2,"0")}-${d.padStart(2,"0")}`;}}
-				input.value=value;}}
-	});
-}
+				input.value=value;}}});}
 const today=new Date();
 today.setHours(0,0,0,0);
 const month=today.getMonth()+1;
 const year=today.getFullYear();
-const b=document.getElementById("b");
 b.min=(year-50)+"-01-01";
 b.max=(year-2)+"-12-31";
 const gy=document.getElementById("gy");
@@ -94,20 +86,10 @@ if(month<=6){gy.value=year;
 else{gy.value=year+1;
 	if(month===7||month===8){
 		document.getElementById("summer").textContent="Select the grade for the upcoming school year.";}}
-const e_=document.getElementById("e_");
-const e=document.getElementById("e");
 const parentOptional=document.getElementById("parentOptional");
 const pay=document.getElementById("pay");
-const pf=document.getElementById("pf");
-const pl=document.getElementById("pl");
-const pe=document.getElementById("pe");
-const p_=document.getElementById("p_");
-const p=document.getElementById("p");
 const anotherOptional=document.getElementById("anotherOptional");
 const another=document.getElementById("another");
-const of=document.getElementById("of");
-const ol=document.getElementById("ol");
-const oe=document.getElementById("oe");
 const ageSpan=document.getElementById("age");
 const ageEqual=document.getElementById("ageequal");
 function age(){
@@ -121,33 +103,25 @@ function age(){
 		if (monthDiff<0||(monthDiff===0&&today.getDate()<bDate.getDate())){ageInYears--;}
 		ageSpan.textContent = ageInYears;
 		ageEqual.style.display = "block";
-		const child=new Date(bDate.getFullYear()+14,bDate.getMonth(),bDate.getDate());
-		const majority=new Date(bDate.getFullYear()+18,bDate.getMonth(),bDate.getDate());
-		isAdult=today>=majority;
-		isChild=today<child;
-	}
+		isAdult=today>=new Date(bDate.getFullYear()+18,bDate.getMonth(),bDate.getDate());
+		isChild=today<new Date(bDate.getFullYear()+14,bDate.getMonth(),bDate.getDate());}
 	else{ageEqual.style.display="none";}
+	const hasP=Boolean(pf.value.trim()||pl.value.trim());
+	const hasO=Boolean(of.value.trim()||ol.value.trim());
+	const hideO=!isAdult && ["another parent who is now deceased.","never had another parent."].includes(p.value);
+	const needO=!isAdult && p.value === "another parent.";
 	e.required=isAdult;
 	e.placeholder=isAdult?"email":"email (optional)";
-	e_.hidden=isChild;
-	e.disabled=isChild;
-	const hasP=Boolean(pf.value.trim()||pl.value.trim());
-	pf.required=!isAdult||hasP;
-	pl.required=!isAdult||hasP;
+	e_.hidden=e.disabled=isChild;
+	pf.required=pl.required=!isAdult||hasP;
 	pe.required=!isAdult;
-	p_.hidden=isAdult;
-	p.disabled=isAdult;
-	const hasO=Boolean(of.value.trim()||ol.value.trim());
-	of.required=(!isAdult&&p.value==="another parent.")||hasO;
-	ol.required=(!isAdult&&p.value==="another parent.")||hasO;
-	oe.required=!isAdult&&p.value==="another parent.";
-	parentOptional.textContent=isAdult?" (Optional)":"";
+	p_.hidden=p.disabled=isAdult;
+	of.required=ol.required=needO||hasO;
+	oe.required=needO;
+	another.hidden=another.disabled=oe.disabled=hideO;
+	parentOptional.textContent=anotherOptional.textContent=isAdult?" (Optional)":"";
 	pay.textContent=isAdult?"Required if your parent is\u00A0paying\u00A0for\u00A0services.":"";
-	anotherOptional.textContent=isAdult?" (Optional)":"";
-	another.hidden=!isAdult&&["another parent who is now deceased.","never had another parent."].includes(p.value);
-	another.disabled=!isAdult&&["another parent who is now deceased.","never had another parent."].includes(p.value);
-	[e,pe,oe].forEach(el => el.setCustomValidity(""));
-}
+	[e,pe,oe].forEach(el => el.setCustomValidity(""));}
 const form=document.getElementById("form");
 form.addEventListener("change",showother);
 b.addEventListener("change",age);
@@ -155,38 +129,28 @@ p.addEventListener("change",age);
 [pf,pl,of,ol].forEach(el=>el.addEventListener("input",age));
 age();
 showother();
+const date=document.getElementById("date");
 form.addEventListener("submit",function(event){
-	const bV=document.getElementById("b").value;
-	if(bV){
-		const [bVY,bVM,bVD]=bV.split("-");
-		document.getElementById("date").value=`${bVM}-${bVD}-${bVY}`;
-	}
-	const emails=[document.getElementById("e"),document.getElementById("pe"),document.getElementById("oe")];
-	const values=emails.map(email=>(email&&!email.matches(":disabled")) ? email.value.trim().toLowerCase() : "");
+	if(b.value&&date){
+		const [bVY,bVM,bVD]=b.value.split("-");
+		date.value=`${bVM}-${bVD}-${bVY}`;}
+	const emails=[e,pe,oe];
+	const values=emails.map(email=>(email&&!email.disabled) ? email.value.trim().toLowerCase() : "");
 	let hasDup=false;
 	emails.forEach((email,index)=>{
-		if(!email||email.matches(":disabled")){if(email)email.setCustomValidity("");return;}
+		if(!email||email.disabled){if(email)email.setCustomValidity("");return;}
 		const val=values[index];
 		const isDup=val&&values.some((otherV,otherI)=>index!==otherI&&val===otherV);
 		if(isDup){
 			email.setCustomValidity("Portland Psychological Services needs email addresses to be unique for each person.");
 			hasDup=true;}
-		else{email.setCustomValidity("");}
-	});
+		else{email.setCustomValidity("");}});
 	if(hasDup){
 		this.reportValidity();
-		event.preventDefault();
-	}
-});
-["e","pe","oe"].forEach(id=>{
-	const u=document.getElementById(id);
+		event.preventDefault();}});
+[e,pe,oe].forEach(u=>{
 	if(u){
-		u.addEventListener("input",function(){
-			["e","pe","oe"].forEach(uId=>{ 
-				const w=document.getElementById(uId); 
-				if(w)w.setCustomValidity(""); 
-			});
-		});
-	}
-});
+		u.addEventListener("input",()=>{
+			[e,pe,oe].forEach(w=>{ 
+				if(w)w.setCustomValidity("");});});}});
 window.addEventListener("pageshow",()=>{age();showother();});
